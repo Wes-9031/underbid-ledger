@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNDERBID LEDGER — flip any sealed bid, re-run the duel · 12 bots · 8 arenas · 198-duel league</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="stamp">SEALED<br>BID</div>
+    <div>
+      <h1>UNDERBID LEDGER</h1>
+      <p class="tagline">Flip any sealed bid and re-run the whole duel — the loser’s ledger never lies.</p>
+    </div>
+  </div>
+  <div class="banner-stats">
+    <span><b>12</b> bots</span><span><b>8</b> arenas</span><span><b>30×2</b> orders</span>
+    <span><b>198</b>-duel league</span><span><b>24</b> named routes</span><span><b>seed+hash</b> replay</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-screen="arena" class="active">⚖ Arena duel</button>
+  <button data-screen="replay">↺ Replay + ghost flip</button>
+  <button data-screen="league">🏆 Leaderboard</button>
+  <button data-screen="compare">⇄ Version compare</button>
+  <button data-screen="dev">&lt;/&gt; Developer</button>
+</nav>
+
+<main>
+  <!-- ARENA -->
+  <section id="screen-arena" class="screen active">
+    <div class="controls card">
+      <label>Bot A <select id="botA"></select></label>
+      <label>Bot B <select id="botB"></select></label>
+      <label>Arena <select id="arenaSel"></select></label>
+      <label>Seed <input id="seedInput" value="ledger-42" size="12"></label>
+      <button id="newDuel" class="primary">New duel</button>
+      <button id="playBtn">▶ Play</button>
+      <button id="stepBack">◀ Step</button>
+      <button id="stepFwd">Step ▶</button>
+      <span class="seedhash" id="seedHash"></span>
+    </div>
+    <div class="duel-grid">
+      <div class="bot-panel card" id="panelA"></div>
+      <div class="order-card card" id="orderCard"></div>
+      <div class="bot-panel card" id="panelB"></div>
+    </div>
+    <div class="card">
+      <div class="row-between"><h3>Order ledger — leg <span id="legLabel">1</span> of 2 (seats swap for leg 2)</h3>
+      <span id="duelStatus" class="status"></span></div>
+      <div id="ledger" class="ledger"></div>
+      <input type="range" id="scrub" min="0" max="59" value="17" class="scrub">
+      <div class="hint">Scrub the 60 sealed bids (30 orders × 2 legs). Click any row in Replay to flip that bid and ghost re-run the duel.</div>
+    </div>
+  </section>
+
+  <!-- REPLAY -->
+  <section id="screen-replay" class="screen">
+    <div class="card replay-head">
+      <div>
+        <h2>Replay from seed</h2>
+        <div class="big-seed" id="replaySeed"></div>
+        <div class="big-hash" id="replayHash"></div>
+      </div>
+      <div class="replay-controls">
+        <button id="repBack">◀ Prev order</button>
+        <button id="repFwd">Next order ▶</button>
+        <button id="repPlay">▶ Play replay</button>
+        <label>Open seed <input id="replaySeedInput" value="ledger-42" size="12"></label>
+        <button id="openReplay" class="primary">Open</button>
+      </div>
+    </div>
+    <div class="duel-grid">
+      <div class="bot-panel card" id="repPanelA"></div>
+      <div class="order-card card" id="repOrder"></div>
+      <div class="bot-panel card" id="repPanelB"></div>
+    </div>
+    <div class="card ghost">
+      <h3>👻 Ghost flip — change this one bid, re-run all 60</h3>
+      <div class="row">
+        <label>Flip bot <select id="ghostBot"></select></label>
+        <label>New bid <input type="range" id="ghostBid" min="0" max="28" value="12"> <b id="ghostBidVal">12</b></label>
+        <button id="ghostRun" class="primary">Ghost re-run</button>
+        <span id="ghostResult" class="status"></span>
+      </div>
+      <div id="repLedger" class="ledger"></div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="screen-league" class="screen">
+    <div class="card">
+      <div class="row-between">
+        <h2>🏆 Grand Ledger League — 12 bots · 66 pairs · 3 seeds · 198 duels · 11,880 sealed bids</h2>
+        <span><label>League seed <input id="leagueSeed" value="league-1" size="10"></label>
+        <button id="runLeague" class="primary">Run league</button></span>
+      </div>
+      <table id="leagueTable" class="table"></table>
+      <div class="hint">3 pts per win, 1 per draw. Every duel plays the same 30 orders twice with seats swapped, so seat priority can never steal a title.</div>
+    </div>
+    <div class="card"><h3>Medal wall</h3><div id="medals" class="medals"></div></div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="screen-compare" class="screen">
+    <div class="card">
+      <div class="row-between">
+        <h2>⇄ Version comparison — same opponents, same seeds, every changed order listed</h2>
+        <button id="runCompare" class="primary">Run comparison</button>
+      </div>
+      <div class="row">
+        <label>Version X <select id="verX"></select></label>
+        <label>Version Y <select id="verY"></select></label>
+        <label>Arena <select id="cmpArena"></select></label>
+        <label>Seed <input id="cmpSeed" value="cmp-7" size="10"></label>
+        <span class="hint">Opponents: SPRINT · MARGE · SNIPER (fixed panel of 3)</span>
+      </div>
+      <div id="cmpSummary" class="cmp-summary"></div>
+      <table id="cmpTable" class="table"></table>
+      <h3>Orders where the result changed</h3>
+      <div id="cmpChanged" class="ledger"></div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER -->
+  <section id="screen-dev" class="screen">
+    <div class="dev-grid">
+      <div class="card">
+        <h2>&lt;/&gt; Bot interface</h2>
+        <p>A bot is one JavaScript function. It sees only the visible state and returns an integer bid or <code>null</code> to pass. A bid must beat its cost (3 pts/unit), stay at or under the ceiling, and fit its remaining capacity. Lowest valid bid wins; equal bids go to seat priority.</p>
+        <pre class="code">function bid(visibleState) {
+  // { orderIndex, ordersLeft, size, ceiling, cost,
+  //   capacityLeft, score, seat, leg, seed, arena }
+  if (visibleState.size > visibleState.capacityLeft) return null;
+  return Math.min(visibleState.ceiling,
+                  visibleState.cost + 2); // profit 2
+}</pre>
+        <h3>Add your bot (no code needed)</h3>
+        <div class="row">
+          <label>Name <input id="customName" value="MY-BOT v2" size="10"></label>
+          <label>Margin/unit <input type="range" id="customMargin" min="0" max="30" value="11"> <b id="customMarginVal">1.1</b></label>
+          <label>Greed <input type="range" id="customGreed" min="0" max="100" value="18"> <b id="customGreedVal">0.18</b></label>
+          <label>Reserve <input type="range" id="customReserve" min="0" max="20" value="6"> <b id="customReserveVal">6</b></label>
+          <button id="addCustom" class="primary">Add bot &amp; duel it</button>
+        </div>
+        <div class="hint">Your bot joins the Arena selectors instantly and can be version-compared against its previous self.</div>
+      </div>
+      <div class="card">
+        <h2>⇅ Duel log export / import</h2>
+        <p>Every duel is fully described by seed + arena + two bot ids. Export the JSON log, share it, re-import it anywhere — the hash must match.</p>
+        <textarea id="logText" rows="12" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="exportLog" class="primary">Export current duel</button>
+          <button id="importLog">Import &amp; verify hash</button>
+          <span id="importStatus" class="status"></span>
+        </div>
+        <h3>12 reference bots · 6 strategy families</h3>
+        <div id="botRoster" class="roster"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>UNDERBID LEDGER · 12 bots · 8 arenas · 24 named routes · 30 orders × 2 legs · deterministic seed+hash replay · ghost-flip any bid · 198-duel league · version diff on identical seeds</footer>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

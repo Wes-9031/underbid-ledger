@@ -1,0 +1,68 @@
+/* UNDERBID LEDGER — midnight customs-ledger theme: ink, brass, stamp red, ledger paper. */
+* { box-sizing: border-box; }
+body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#101820 radial-gradient(1200px 500px at 50% -100px, #1d3a3a, #101820); color:#f3ead8; }
+.masthead { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:14px 26px 10px; border-bottom:3px double #c9a227; background:linear-gradient(180deg,#16242e,#101820); }
+.brand { display:flex; gap:16px; align-items:center; }
+.stamp { border:3px solid #c0392b; color:#e88; border-radius:8px; padding:6px 10px; font-weight:bold; text-align:center; transform:rotate(-6deg); letter-spacing:2px; font-size:14px; line-height:1.15; }
+h1 { margin:0; font-size:40px; letter-spacing:3px; color:#f5c542; text-shadow:0 2px 0 #6b4e00; }
+.tagline { margin:2px 0 0; font-style:italic; color:#d8c9a3; font-size:16px; }
+.banner-stats { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; max-width:520px; }
+.banner-stats span { background:#1c2f3a; border:1px solid #c9a227; border-radius:20px; padding:5px 12px; font-size:14px; }
+.banner-stats b { color:#f5c542; font-size:17px; }
+.tabs { display:flex; gap:6px; padding:10px 26px 0; }
+.tabs button { font-family:inherit; font-size:16px; padding:9px 18px; border:1px solid #c9a227; border-bottom:none; border-radius:10px 10px 0 0; background:#182630; color:#d8c9a3; cursor:pointer; }
+.tabs button.active { background:#f3ead8; color:#16242e; font-weight:bold; }
+main { padding:0 26px 10px; }
+.screen { display:none; background:#f3ead8; color:#1c2733; border:1px solid #c9a227; border-radius:0 12px 12px 12px; padding:16px; min-height:520px;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(20,83,45,.08) 28px); }
+.screen.active { display:block; }
+.card { background:rgba(255,252,244,.92); border:1.5px solid #b39b4d; border-radius:12px; padding:14px 16px; margin-bottom:14px; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+h2 { margin:4px 0 10px; font-size:24px; } h3 { margin:8px 0; }
+.controls, .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+label { font-size:15px; } select, input { font-family:inherit; font-size:15px; padding:5px 8px; border:1.5px solid #8a6d1f; border-radius:7px; background:#fffdf4; }
+button { font-family:inherit; font-size:15px; padding:7px 14px; border-radius:8px; border:1.5px solid #8a6d1f; background:#efe3c2; cursor:pointer; }
+button.primary { background:#14532d; color:#fff; border-color:#14532d; font-weight:bold; }
+.seedhash { margin-left:auto; font-family:'Courier New',monospace; font-weight:bold; background:#16242e; color:#7ee2a8; padding:7px 12px; border-radius:8px; font-size:16px; }
+.duel-grid { display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:14px; }
+.bot-panel { text-align:center; border-top:10px solid #888; }
+.bot-panel .bot-name { font-size:30px; font-weight:bold; letter-spacing:1px; }
+.bot-panel .family { color:#6b5a2a; font-style:italic; }
+.bot-panel .big-score { font-size:54px; font-weight:bold; line-height:1.05; }
+.bot-panel .capbar { height:16px; background:#ddd2b8; border-radius:8px; overflow:hidden; margin:8px 0 4px; border:1px solid #b39b4d; }
+.bot-panel .capfill { height:100%; background:repeating-linear-gradient(45deg,#2a9d8f,#2a9d8f 10px,#21867a 10px,#21867a 20px); }
+.bot-panel .bid-now { font-size:22px; margin-top:8px; }
+.winner-glow { outline:4px solid #f5c542; }
+.order-card { text-align:center; background:linear-gradient(180deg,#fff8e1,#f7ead0); }
+.order-card .route { font-size:26px; font-weight:bold; color:#7a2e35; }
+.order-card .order-meta { font-size:19px; margin:6px 0; }
+.parcels { font-size:34px; letter-spacing:4px; }
+.ceiling { display:inline-block; background:#c0392b; color:#fff; font-weight:bold; border-radius:8px; padding:4px 14px; font-size:20px; transform:rotate(-2deg); }
+.verdict { font-size:19px; font-weight:bold; margin-top:10px; color:#14532d; }
+.row-between { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+.status { font-weight:bold; color:#14532d; font-size:16px; }
+.ledger { display:grid; grid-template-columns:repeat(2,1fr); gap:4px 18px; font-family:'Courier New',monospace; font-size:14.5px; }
+.ledger .lrow { display:flex; justify-content:space-between; padding:3px 8px; border-bottom:1px dotted #b39b4d; cursor:pointer; border-radius:5px; }
+.ledger .lrow.current { background:#f5c542; font-weight:bold; }
+.ledger .lrow.future { opacity:.38; }
+.ledger .win-a { color:#b3541e; font-weight:bold; } .ledger .win-b { color:#1d4ed8; font-weight:bold; }
+.scrub { width:100%; margin-top:12px; accent-color:#14532d; height:26px; }
+.hint { color:#6b5a2a; font-style:italic; margin-top:6px; font-size:14.5px; }
+.replay-head { display:flex; justify-content:space-between; gap:20px; align-items:center; background:#16242e; color:#f3ead8; }
+.big-seed { font-family:'Courier New',monospace; font-size:44px; font-weight:bold; color:#7ee2a8; }
+.big-hash { font-family:'Courier New',monospace; font-size:44px; font-weight:bold; color:#f5c542; }
+.replay-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end; }
+.ghost { border:2px dashed #7b5ea7; }
+.table { width:100%; border-collapse:collapse; font-size:17px; }
+.table th { background:#16242e; color:#f5c542; padding:8px; text-align:left; }
+.table td { padding:6px 8px; border-bottom:1px solid #d8c9a3; }
+.table tr:nth-child(even) td { background:rgba(201,162,39,.10); }
+.dot { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:7px; border:1.5px solid #333; vertical-align:-2px; }
+.medals { display:flex; flex-wrap:wrap; gap:10px; font-size:16px; }
+.medals span { background:#fff3cd; border:1.5px solid #c9a227; border-radius:20px; padding:6px 14px; }
+.cmp-summary { font-size:21px; font-weight:bold; margin:12px 0; color:#14532d; }
+.dev-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.code { background:#16242e; color:#a7f3c9; padding:14px; border-radius:10px; font-size:14.5px; overflow:auto; }
+textarea { width:100%; font-family:'Courier New',monospace; font-size:13px; border:1.5px solid #8a6d1f; border-radius:8px; padding:10px; background:#fffdf4; }
+.roster { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; font-size:15px; }
+footer { text-align:center; padding:10px; color:#d8c9a3; font-style:italic; font-size:14.5px; }
+@media (max-width:900px){ .duel-grid,.dev-grid{grid-template-columns:1fr} .ledger{grid-template-columns:1fr} h1{font-size:28px} }
